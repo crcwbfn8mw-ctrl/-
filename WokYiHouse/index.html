@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岭南古厝·镬耳千秋 - 数媒设计展</title>
+    <style>
+        body { margin: 0; padding: 0; background-color: #fcfaf7; color: #1a1a1a; font-family: "PingFang SC", "Noto Serif CJK SC", serif; scroll-behavior: smooth; }
+        
+        /* 导航栏 */
+        nav { position: fixed; top: 0; width: 100%; padding: 25px 5%; display: flex; justify-content: space-between; box-sizing: border-box; background: rgba(252, 250, 247, 0.85); backdrop-filter: blur(10px); z-index: 100; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        nav a { color: #1a1a1a; text-decoration: none; margin-left: 20px; font-size: 0.9rem; letter-spacing: 1px; transition: color 0.3s; }
+        nav a:hover { color: #8a1f1f; }
+        
+        .section { padding: 140px 10% 100px 10%; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 2.4rem; margin-bottom: 60px; position: relative; font-weight: 400; letter-spacing: 2px; }
+        .section-title::after { content: ''; display: block; width: 50px; height: 2px; background: #8a1f1f; margin-top: 15px; }
+        
+        /* 第一幕：首屏战队冠名 */
+        #intro { min-height: 90vh; display: flex; align-items: center; box-sizing: border-box; }
+        .intro-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; width: 100%; align-items: center; }
+        .intro-text .team-tag { font-size: 1.1rem; letter-spacing: 6px; color: #8a1f1f; font-weight: bold; display:block; margin-bottom: 15px; }
+        .intro-text h1 { font-size: 4.5rem; margin: 0 0 30px 0; letter-spacing: 8px; font-weight: 600; line-height: 1.2; }
+        .intro-image { width: 100%; aspect-ratio: 3/4; object-fit: contain; background: #eee; border-radius: 2px; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        
+        /* 新增：基础知识 局部滚动条设计 */
+        .info-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; align-items: start; }
+        .info-image { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: 2px; box-shadow: 0 10px 25px rgba(0,0,0,0.03); }
+        .info-scroll-box { height: 500px; overflow-y: auto; padding-right: 25px; border-right: 1px solid #e0e0e0; }
+        /* 定制滚动条样式，使其高级不突兀 */
+        .info-scroll-box::-webkit-scrollbar { width: 4px; }
+        .info-scroll-box::-webkit-scrollbar-thumb { background: #8a1f1f; border-radius: 2px; }
+        .info-scroll-box p { font-size: 1rem; line-height: 1.9; color: #444; text-indent: 2em; margin-bottom: 20px; text-align: justify; }
+
+        /* 第二幕：素材墙 */
+        .materials-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+        .material-item { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform 0.4s ease; border-radius: 2px; }
+        .material-item:hover { transform: scale(1.03); }
+        
+        /* 第三幕：暗黑殿堂核心作品 */
+        #works-container { background: #0b0b0b; color: #fff; }
+        .works-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .work-box { text-align: center; }
+        .work-item { width: 100%; aspect-ratio: 3/4; object-fit: contain; background: #151515; border: 1px solid #222; transition: all 0.5s ease; cursor: pointer; }
+        .work-item:hover { border-color: #8a1f1f; transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+        .work-box p { margin-top: 15px; color: #aaa; font-size: 0.95rem; letter-spacing: 1px; }
+        
+        /* 第四幕：文创展台 3列完美对齐 */
+        .creative-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+        .creative-card { background: #fff; border: 1px solid rgba(0,0,0,0.03); padding: 25px; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); display: flex; flex-direction: column; }
+        .creative-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; margin-bottom: 20px; border-radius: 2px; }
+        .creative-card h3 { margin: 0 0 10px 0; font-size: 1.25rem; font-weight: 500; }
+        .creative-card p { font-size: 0.9rem; color: #666; line-height: 1.6; margin: 0; text-align: justify; }
+
+        /* 冰箱贴专属通栏定制排版 */
+        .magnet-row { grid-column: 1 / -1; background: #fff; border: 1px solid rgba(0,0,0,0.03); padding: 35px; border-radius: 4px; box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .magnet-top-img { width: 100%; max-height: 400px; object-fit: contain; background: #fafafa; margin-bottom: 20px; border-radius: 2px; }
+        .magnet-bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 25px; }
+        .magnet-bottom-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 2px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div style="font-weight: bold; letter-spacing: 3px; font-size: 1.1rem;">WOK YI HOUSE</div>
+        <div>
+            <a href=" ">源起·初见</a >
+            <a href="#materials">解构·素材</a >
+            <a href="#works-container">重塑·作品</a >
+            <a href="#creative">衍生·文创</a >
+        </div>
+    </nav>
+
+    <!-- 第一幕：首屏封面与战队名 -->
+    <section id="intro" class="section">
+        <div class="intro-grid">
+            <div class="intro-text">
+                <span class="team-tag">岭南古厝 · 镬耳千秋</span>
+                <h1>镬耳屋</h1>
+                <p style="line-height: 1.9; color: #444; letter-spacing: 1px; font-size: 1.05rem; margin: 0;">
+                    山墙状似轩辕乌纱帽，亦如烹饪之镬耳。它不仅是岭南民居的硬朗骨骼，更承载着“独占鳌头”的资望期盼。黑白之间，冷峻里藏着历经岁月的忧郁，却又在阳光下展现出极其强韧的生命力。
+                </p >
+            </div>
+            <img src="hero.jpg" alt="镬耳屋意境" class="intro-image">
+        </div>
+    </section>
+
+    <!-- 新增：基础知识·初见镬耳（带独立滚动条） -->
+    <section id="knowledge" class="section" style="padding-top: 0;">
+        <h2 class="section-title">基础知识 · 初见镬耳</h2>
+        <div class="info-grid">
+            <img src="info.jpg" alt="镬耳屋结构" class="info-image">
+            <div class="info-scroll-box">
+                <p>镬耳屋是岭南传统民居的代表，因其两边山墙顶端状似镬耳，故称“镬耳屋”。镬耳状建筑具有防火、防热、通风性能良好等特点。民间也有“镬耳屋”蕴含富贵吉祥，丰衣足食一说，也有独占鳌头之意。镬是古时的一种大锅，因此镬耳屋也称为“锅耳屋”。</p >
+                <p>镬耳屋多见于广东省珠三角地区，分布于大珠江三角洲、粤西地区，客家地区也少量分布。镬耳屋是广东广府建筑中的典型代表，是广东珠三角地区广府村落的建筑标识，镬耳山墙是广府民居中最显著的文化标识。</p >
+                <p>镬耳屋建筑特点是瓦顶建龙船脊和山墙筑镬耳顶，可用于压顶挡风。镬耳墙呈锅耳形，讲究对称，既象征古代的官帽，取意前程远大，又寓意“独占鳌头”，是古代官宦世家追求达观显赫的象征。最早只有取得功名的官宦人家，才有资格在府邸中建造这种镬耳火山墙，代表了本族人鼓励子孙好读书出功名的愿望。</p >
+                <p>屋两边的镬耳，其结构从檐口至顶端用两排瓦筒压顶并用灰塑封固，处理收口的工艺，是整座建筑工程难度最高，造价最贵的地方。镬耳屋一般为砖木结构，多用青砖、石柱、石板砌成，间或也有以蠔壳代替青砖建造的镬耳屋，很有特色，据说冬暖夏凉。青砖（麻石）砌墙，阶砖铺地，红、白石板铺天井，外墙壁多印有花鸟、人物图案，为沉寂的墙壁添上蓬勃的生命气息和艺术活力。这些布满镬耳的屋顶和四周的龙、牛、水草，都具有典型的岭南亲水文化内涵，体现了绵承千年的传统艺术和古老的信仰。</p >
+                <p>镬耳屋显现了广府人千年来独到的哲学思维与文化隐喻。镬耳屋并非是单纯的物理空间和情景塑形，而是广府文化独有的价值填充。镬耳屋是广府人构建的“诗意的栖居”，是自我外在空间的展开。从物理空间上看，镬耳墙的功能很直观、很现实：防风、防晒、防盗、防火，所以称之为“封火墙”。但镬耳墙一旦进入社会、精神、文化领域，其物理意义立即发生转换，成为高大上的现实隐喻，成为特定的空间词汇。</p >
+                <p>镬耳屋的山墙基本为黑色。这应是取自于五行上的南方属火，而黑色属水，水能克火，借用黑色的水来镇南方之火的意象。从风水上讲，镬耳为金形山墙，金生水，水克火，具镇火作用。</p >
+                <p>镬耳屋的内部格局是广东民居典型的“三间两廊”的肌理，三间两廊式合院是中国传统四合院的延续，只是因特殊的历史、地理条件而发生了变化。“三间”指的是排成一列的三间房屋，其中间为厅堂，两侧为居室。三间房屋前为天井。天井两侧的房屋即为“廊”。“两廊”一般用作厨房或门房。这种廊檐相间的布局，刻意营造虚实相结合的意境，不但较于闭塞自封的北方建筑更显开放，而且还拧开了一道实用的阀门：一方面便于空气流通、消暑散热；另一方面靠着廊庑连接了建筑的骨骼，起到隔绝风雨、遮挡阳光的作用。</p >
+            </div>
+        </div>
+    </section>
+
+    <!-- 第二幕：灵感素材（5张3:4） -->
+    <section id="materials" class="section">
+        <h2 class="section-title">解构 · 灵感素材</h2>
+        <div class="materials-grid">
+            <img src="material1.jpg" alt="素材1" class="material-item">
+            <img src="material2.jpg" alt="素材2" class="material-item">
+            <img src="material3.jpg" alt="素材3" class="material-item">
+            <img src="material4.jpg" alt="素材4" class="material-item">
+            <img src="material5.jpg" alt="素材5" class="material-item">
+        </div>
+    </section>
+
+    <!-- 第三幕：核心作品（保持3:4） -->
+    <div id="works-container">
+        <section id="works" class="section">
+            <h2 class="section-title" style="color: #fff;">重塑 · 数媒静态作品</h2>
+            <div class="works-grid">
+                <div class="work-box"><img src="work1.jpg" alt="整体风貌与艺术插画" class="work-item"><p>Ⅰ. 整体风貌与艺术插画</p ></div>
+                <div class="work-box"><img src="work2.jpg" alt="建筑结构与空间布局" class="work-item"><p>Ⅱ. 建筑结构与空间布局</p ></div>
+                <div class="work-box"><img src="work3.jpg" alt="传统工艺细节展示" class="work-item"><p>Ⅲ. 传统工艺细节展示</p ></div>
+                <div class="work-box"><img src="work4.jpg" alt="生态系统解析" class="work-item"><p>Ⅳ. 生态系统解析</p ></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 第四幕：创意文创（完美填满网格） -->
+    <section id="creative" class="section">
+        <h2 class="section-title">衍生 · 创意文创设计</h2>
+        <div class="creative-grid">
+            
+            <!-- 冰箱贴独立行 -->
+            <div class="magnet-row">
+                <img src="magnet1.jpg" alt="冰箱贴1" class="magnet-top-img">
+                <div style="text-align: center; margin: 20px 0;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 10px;">镬耳屋系列 · 概念冰箱贴</h3>
+                    <p style="font-size: 0.95rem; color: #666; max-width: 600px; margin: 0 auto; line-height: 1.6;">定格山墙最优美的弧线。将庞大的建筑风骨微缩成日常温情，让古老的符号在日常生活的细微角落里苏醒。</p >
+                </div>
+                <div class="magnet-bottom-grid">
+                    <img src="magnet2.jpg" alt="冰箱贴2"><img src="magnet3.jpg" alt="冰箱贴3">
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <img src="bag.jpg" alt="岭南肌理系列刺绣包" class="creative-img">
+                <h3>岭南肌理系列 · 刺绣包</h3>
+                <p>将青砖黛瓦的冷峻触感转化为温润的线迹，用丝线在织物上重构镬耳屋的岁月纹理。</p >
+            </div>
+
+            <div class="creative-card">
+                <img src="spinner.jpg" alt="文化图样指尖陀螺" class="creative-img">
+                <h3>文化图样 · 指尖陀螺</h3>
+                <p>将经典的建筑图样解构入现代潮玩之中。旋转之间，古老的符号打破时空限制，化为流动的视觉符号。</p >
+            </div>
+
+            <div class="creative-card">
+                <img src="aroma.jpg" alt="镬檐五行馥" class="creative-img">
+                <h3>镬檐五行馥 · 概念香薰</h3>
+                <p>金形山墙，黑水镇火。提取镬耳屋独特的“金生水、水克火”之五行风水哲学，将其化为流动的现代香气，于呼吸间感知古典建筑的安宁与克制。</p >
+            </div>
+
+            <div class="creative-card">
+                <img src="pixel.jpg" alt="像素风拼豆图纸" class="creative-img">
+                <h3>像素风 · 拼豆图纸设计</h3>
+                <p>用最现代的复古像素格子，重新解构复杂的传统建筑线条，带来数字时代的趣味拼搭体验。</p >
+            </div>
+
+            <div class="creative-card">
+                <img src="canvas.jpg" alt="刺绣帆布包" class="creative-img">
+                <h3>镬耳风骨 · 刺绣帆布包</h3>
+                <p>极简的厚质帆布配上硬朗的镬耳线条刺绣，黑白呼应，是将古典风骨背在肩上的现代日常。</p >
+            </div>
+
+            <div class="creative-card">
+                <img src="lego.jpg" alt="镬耳乐高积木" class="creative-img">
+                <h3>镬耳屋 · 概念乐高积木</h3>
+                <p>用现代模块化积木颗粒，完美还原岭南建筑标志性的弧形山墙，在拼积中解构古典斗拱之美。</p >
+            </div>
+
+            <div class="creative-card">
+                <img src="stamp.jpg" alt="古风岭南邮票" class="creative-img">
+                <h3>古风岭南 · 概念集邮</h3>
+                <p>将四幅数媒大作微缩于方寸邮票之间，配以古典齿孔与水墨色调，让岭南建筑随信件寄往远方。</p >
+            </div>
+
+            <div class="creative-card">
+                <img src="sachet.jpg" alt="云镬枕香" class="creative-img">
+                <h3>云镬枕香 · 传统香囊</h3>
+                <p>将山墙起伏的曲线裁作锦缎外壳，内嵌中草药香。佩于身侧，浮现出岭南水乡特有的温润与绵延千年的古老信仰。</p >
+            </div>
+
+            <div class="creative-card">
+                <img src="felt.jpg" alt="毡云金耳" class="creative-img">
+                <h3>毡云金耳 · 羊毛毡摆件</h3>
+                <p>运用现代手工羊毛毡工艺，将硬朗高耸的封火墙线条进行萌化、软化解构。一刚一柔，尽显传统符号的解构张力。</p >
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
